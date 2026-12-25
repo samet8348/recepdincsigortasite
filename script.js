@@ -110,7 +110,7 @@ if (quoteForm) {
   const send = document.getElementById('directQuote');
   if(intake && send){
     send.hidden=false;
-    send.textContent='Beni arayın  →';
+    send.textContent='Teklif Al';
   }
   quoteForm.addEventListener('submit', async event => {
     event.preventDefault();
@@ -119,7 +119,9 @@ if (quoteForm) {
     const fullName = quoteForm.elements.fullName.value.trim();
     const phone = quoteForm.elements.phone.value.trim();
     const branch = quoteForm.elements.branch.value;
-    const note = quoteForm.elements.note.value.trim();
+    const contact = quoteForm.elements.contact.value;
+    if(!contact){setFeedback('Telefon veya WhatsApp seçeneklerinden birini seçin.', 'error');quoteForm.elements.contact[0].focus();return}
+    const note = ('Dönüş tercihi: '+contact+'\n'+quoteForm.elements.note.value.trim()).trim();
     const consent = quoteForm.elements.consent.checked;
 
     if (!fullName || !phone || !branch || !consent) {
@@ -139,7 +141,7 @@ if (quoteForm) {
         const r=await fetch(intake+'/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fullName,phone,branch,note,consent}),signal:AbortSignal.timeout(12000)});
         if(!r.ok || !(await r.json()).ok)throw Error();
         quoteForm.reset();
-        setFeedback('Teşekkürler. Sizi yazdığınız numaradan arayacağız.', 'success');
+        setFeedback(contact==='WhatsApp'?'Talebiniz alındı. Size WhatsApp’tan yazacağız.':'Talebiniz alındı. Sizi telefonla arayacağız.', 'success');
       }catch{setFeedback('Talebinizi doğrulayamadık. Lütfen WhatsApp üzerinden bize ulaşın.', 'error')}
       finally{send.disabled=false}
       return;

@@ -855,3 +855,30 @@ html[data-theme=dark] .data-info{color:#b5cde2}
 @media(prefers-reduced-motion:no-preference){.rd-await:not(:focus-within){opacity:0}}
 @media print{.rd-await{opacity:1!important}}
 @media(max-width:600px){body:has(#quoteForm :focus) #dincChatLauncher:not(.is-open){visibility:hidden}}
+
+#anasayfa.hero{padding:0 0 36px;background:#f4f8fc;min-height:0;display:block}
+#anasayfa .rd-cover{background:linear-gradient(90deg,#041d39 0%,#08294aed 29%,#092c5355 68%,#10274314),url("assets/products/konut.jpg") center/cover;color:white;padding:clamp(56px,6vw,100px) 0 124px}
+.rd-location{display:flex;align-items:center;gap:13px;font-size:12px;font-weight:700;letter-spacing:.16em;color:#deefff}
+.rd-location i{width:30px;height:2px;background:#55c9ff}
+#anasayfa .rd-cover h1{font-size:clamp(48px,5.4vw,82px);letter-spacing:-.055em;line-height:1.05;margin:24px 0;color:#fff}
+#anasayfa .rd-cover h1 span{color:#86d7ff}
+#anasayfa .rd-cover p{max-width:480px;color:#f0f6ff;line-height:1.7;font-size:17px}
+.rd-actions{display:flex;align-items:center;gap:30px;margin-top:30px}
+.rd-actions a{color:white;font-size:15px;font-weight:700}
+.rd-actions a:first-child{background:white;color:#093761;border-radius:14px;padding:17px 24px;display:flex;gap:32px}
+.rd-choices{display:grid;grid-template-columns:repeat(6,1fr);position:relative;margin:-64px auto 0;box-shadow:0 16px 34px #071e3914;border-radius:20px;background:white;padding:14px 0;overflow:hidden}
+.rd-choices a{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 20px;color:#123656;font-size:14px;font-weight:700;position:relative;border-right:1px solid #94acc535;transition:background .2s}
+.rd-choices svg{height:29px;width:29px;fill:none;stroke:#0474b7;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.rd-choices b{position:absolute;right:17px;top:14px;color:#6588a6}
+.rd-choices a:hover{background:#148fc518}
+#quoteForm .rd-contact{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0;min-width:0}
+.rd-contact legend{font-weight:700;font-size:14px;margin-bottom:9px}
+.rd-contact b{color:#d22d47}
+.rd-contact label{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;padding:14px 4px;border:1px solid #98acc570;cursor:pointer;font-size:14px;font-weight:650}
+.rd-contact input{accent-color:#0967aa;width:17px;height:17px;margin:0}
+.rd-contact label:has(:checked){background:#117ac514;border-color:#148ed6;box-shadow:inset 0 0 0 1px #148ed6}
+html[data-theme=dark] #anasayfa.hero{background:#091727}
+html[data-theme=dark] .rd-choices{background:#13283e}
+html[data-theme=dark] .rd-choices a{color:#edf6ff}
+html[data-theme=dark] .rd-choices svg{stroke:#81ccff}
+@media(max-width:880px){.rd-choices{grid-template-columns:repeat(3,1fr);padding:6px 0}.rd-choices a{padding:12px;gap:8px;font-size:13px}.rd-choices b{right:10px}.rd-choices svg{height:24px;width:24px}#anasayfa .rd-cover{padding:54px 0 105px;background-position:60% center;background-image:linear-gradient(95deg,#041d39fa,#08294ead 75%,#08294e77),url(assets/products/konut.jpg)}#anasayfa .rd-cover p{font-size:15px;max-width:85%}.rd-actions{gap:20px}.rd-actions a{font-size:13px}.rd-actions a:first-child{padding:15px 17px;gap:16px}}
