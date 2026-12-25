@@ -110,7 +110,7 @@ if (quoteForm) {
   const send = document.getElementById('directQuote');
   if(intake && send){
     send.hidden=false;
-    send.textContent='Teklif iste  →';
+    send.textContent='Beni arayın  →';
   }
   quoteForm.addEventListener('submit', async event => {
     event.preventDefault();
@@ -139,7 +139,7 @@ if (quoteForm) {
         const r=await fetch(intake+'/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fullName,phone,branch,note,consent}),signal:AbortSignal.timeout(12000)});
         if(!r.ok || !(await r.json()).ok)throw Error();
         quoteForm.reset();
-        setFeedback('Talebiniz alındı. Ekibimiz sizinle iletişime geçecek.', 'success');
+        setFeedback('Teşekkürler. Sizi yazdığınız numaradan arayacağız.', 'success');
       }catch{setFeedback('Talebinizi doğrulayamadık. Lütfen WhatsApp üzerinden bize ulaşın.', 'error')}
       finally{send.disabled=false}
       return;

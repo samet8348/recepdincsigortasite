@@ -823,12 +823,7 @@ html[data-theme=dark] #quoteForm .field :is(input,select,textarea){background:#0
 #teklif .quote-copy h2{font-size:clamp(34px,3.7vw,57px);line-height:1.1;letter-spacing:-.045em;color:white}
 #teklif .quote-copy h2 span{color:#91d8ff}
 #teklif .quote-copy>p{font-size:17px;line-height:1.7;color:#daebfb}
-.quote-path{list-style:none;padding:0;margin:32px 0;display:grid;gap:24px;counter-reset:step}
-.quote-path li{display:grid;grid-template-columns:45px 1fr;gap:5px 16px;align-items:center;color:#fff;counter-increment:step}
-.quote-path li:before{content:'0' counter(step);grid-row:span 2;border-radius:16px;display:grid;place-items:center;background:#ffffff12;border:1px solid #ffffff35;height:45px;font-weight:700;color:#a9e3ff}
-.quote-path strong{font-size:16px}
-.quote-path span{font-size:14px;line-height:1.5;color:#cce3f8}
-.agency-call{display:inline-flex;flex-wrap:wrap;gap:10px;color:white;align-items:center;padding-top:23px;border-top:1px solid #ffffff30;font-size:15px}
+.agency-call{margin-top:24px;display:inline-flex;flex-wrap:wrap;gap:10px;color:white;align-items:center;padding-top:23px;border-top:1px solid #ffffff30;font-size:15px}
 #teklif .quote-form-card{background:white;border:1px solid #ffffff32;border-radius:28px;box-shadow:0 24px 60px #01132444}
 #teklif .form-heading{border-bottom:1px solid #91a6bd40;padding-bottom:20px;margin-bottom:20px}
 #teklif .form-heading h3{font-size:clamp(22px,2vw,29px);letter-spacing:-.035em}
@@ -855,7 +850,7 @@ html[data-theme=dark] .data-info{color:#b5cde2}
 .insurance-card,.product-guide-card,.partner-card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
 .insurance-card:hover,.product-guide-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px #07345b1a}
 #anasayfa .hero-photo{border-radius:32px;box-shadow:0 28px 64px #04274824}
-@media(max-width:900px){#teklif .quote-grid{grid-template-columns:minmax(0,1fr)}.quote-path{display:none}.agency-call{padding-top:14px}#teklif .quote-copy>p{margin-bottom:15px}}
+@media(max-width:900px){#teklif .quote-grid{grid-template-columns:minmax(0,1fr)}.agency-call{padding-top:14px}#teklif .quote-copy>p{margin-bottom:15px}}
 @media(max-width:560px){#teklif .quote-form-card{padding:20px;border-radius:21px}#quoteForm .field-row{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}#teklif .form-heading-icon{display:none}}
 @media(prefers-reduced-motion:no-preference){.rd-await:not(:focus-within){opacity:0}}
 @media print{.rd-await{opacity:1!important}}
