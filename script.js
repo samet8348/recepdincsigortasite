@@ -254,3 +254,67 @@ if (footerWhatsapp) {
  });
  motion.addEventListener('change',()=>{for(const a of running.values())a.cancel();running.clear()});
 })();
+
+// One mouse-wheel gesture advances the home page by one section.
+(()=>{
+ const home=document.querySelector('main > #anasayfa');
+ if(!home)return;
+ const header=document.querySelector('.site-header');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=0,last=-Infinity,direction=0;
+ function stops(){
+   const bar=header?.offsetHeight||0, room=innerHeight-bar;
+   const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+   const list=[0];
+   const y=el=>{let top=0;for(let n=el;n;n=n.offsetParent)top+=n.offsetTop;return top-bar;};
+   const blocks=[...document.querySelectorAll('main > section:not(#anasayfa):not(.trust-strip),#urun-detaylari,footer')].filter(el=>el.offsetHeight);
+   for(const el of blocks){
+     const top=Math.min(max,y(el));
+     if(top-list.at(-1)>80)list.push(top);
+   }
+   if(max-list.at(-1)>60)list.push(max);else list[list.length-1]=max;
+   const pages=[0];
+   for(const to of list.slice(1)){
+     const start=pages.at(-1),distance=to-start;
+     // Subdivide tall sections with overlap so no rows are skipped.
+     if(distance>room+(start===0?165:54)){
+       const steps=Math.ceil(distance/(room*.91));
+       for(let i=1;i<steps;i++)pages.push(Math.round(start+distance*i/steps));
+     }
+     pages.push(to);
+   }
+   return pages;
+ }
+ function cancel(){
+   cancelAnimationFrame(frame);frame=0;last=-Infinity;
+ }
+ function move(to){
+   const from=scrollY,start=performance.now();
+   function tick(now){
+     const t=Math.max(0,Math.min(1,(now-start)/740));
+     const eased=t*t*(3-2*t);
+     window.scrollTo({top:from+(to-from)*eased,behavior:'instant'});
+     frame=t<1?requestAnimationFrame(tick):0;
+   }
+   frame=requestAnimationFrame(tick);
+ }
+ window.addEventListener('wheel',e=>{
+   if(e.defaultPrevented||!e.cancelable||e.ctrlKey||e.metaKey||e.shiftKey||!e.deltaY||
+      Math.abs(e.deltaX)>Math.abs(e.deltaY)||innerWidth<900||innerHeight<480||reduced.matches||
+      e.target.closest('select,textarea,input,[contenteditable],dialog,#dinc-chat-root,.main-nav.open'))return;
+   for(let a=e.target;a&&a!==document.body;a=a.parentElement){
+     if(a.scrollHeight>a.clientHeight+2&&/auto|scroll/.test(getComputedStyle(a).overflowY))return;
+   }
+   const now=performance.now(),dir=Math.sign(e.deltaY);
+   e.preventDefault();
+   const same=direction===dir&&(frame||now-last<155);
+   last=now;direction=dir;
+   if(same)return;
+   if(frame)cancelAnimationFrame(frame);
+   frame=0;
+   const pages=stops();
+   const next=dir>0?pages.find(y=>y>scrollY+10):pages.reverse().find(y=>y<scrollY-10);
+   if(next!==undefined)move(next);
+ },{passive:false});
+ for(const type of ['pointerdown','touchstart','keydown','resize','hashchange'])window.addEventListener(type,cancel,{passive:true});
+})();
