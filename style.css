@@ -842,22 +842,16 @@ html[data-theme=dark] #quoteForm .field :is(input,select,textarea){background:#0
 #quoteForm .quick-whatsapp-icon{width:27px;height:27px;flex-basis:27px}
 #quoteForm .quick-whatsapp-icon svg{width:18px}
 #quoteForm :empty:is(.form-feedback,.form-message){display:none}
-.data-info{font-size:12px;line-height:1.6;color:#53687f;text-align:center}
-.data-info summary{cursor:pointer}
-.data-info p{margin:8px auto;text-align:left}
 html[data-theme=dark] #quoteForm .quick-whatsapp-copy strong{color:#7de0b9}
-html[data-theme=dark] .data-info{color:#b5cde2}
 .insurance-card,.product-guide-card,.partner-card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
 .insurance-card:hover,.product-guide-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px #07345b1a}
 #anasayfa .hero-photo{border-radius:32px;box-shadow:0 28px 64px #04274824}
 @media(max-width:900px){#teklif .quote-grid{grid-template-columns:minmax(0,1fr)}.agency-call{padding-top:14px}#teklif .quote-copy>p{margin-bottom:15px}}
 @media(max-width:560px){#teklif .quote-form-card{padding:20px;border-radius:21px}#quoteForm .field-row{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}#teklif .form-heading-icon{display:none}}
-@media(prefers-reduced-motion:no-preference){.rd-await:not(:focus-within){opacity:0}}
-@media print{.rd-await{opacity:1!important}}
 @media(max-width:600px){body:has(#quoteForm :focus) #dincChatLauncher:not(.is-open){visibility:hidden}}
 
 #anasayfa.hero{padding:0 0 36px;background:#f4f8fc;min-height:0;display:block}
-#anasayfa .rd-cover{background:linear-gradient(90deg,#041d39 0%,#08294aed 29%,#092c5355 68%,#10274314),url("assets/products/konut.jpg") center/cover;color:white;padding:clamp(56px,6vw,100px) 0 124px}
+#anasayfa .rd-cover{background:linear-gradient(90deg,#041d39 0%,#08294aed 29%,#092c5355 68%,#10274314),url("assets/ev-panorama.webp") center/cover;color:white;padding:clamp(56px,6vw,100px) 0 124px}
 .rd-location{display:flex;align-items:center;gap:13px;font-size:12px;font-weight:700;letter-spacing:.16em;color:#deefff}
 .rd-location i{width:30px;height:2px;background:#55c9ff}
 #anasayfa .rd-cover h1{font-size:clamp(48px,5.4vw,82px);letter-spacing:-.055em;line-height:1.05;margin:24px 0;color:#fff}
@@ -881,4 +875,32 @@ html[data-theme=dark] #anasayfa.hero{background:#091727}
 html[data-theme=dark] .rd-choices{background:#13283e}
 html[data-theme=dark] .rd-choices a{color:#edf6ff}
 html[data-theme=dark] .rd-choices svg{stroke:#81ccff}
-@media(max-width:880px){.rd-choices{grid-template-columns:repeat(3,1fr);padding:6px 0}.rd-choices a{padding:12px;gap:8px;font-size:13px}.rd-choices b{right:10px}.rd-choices svg{height:24px;width:24px}#anasayfa .rd-cover{padding:54px 0 105px;background-position:60% center;background-image:linear-gradient(95deg,#041d39fa,#08294ead 75%,#08294e77),url(assets/products/konut.jpg)}#anasayfa .rd-cover p{font-size:15px;max-width:85%}.rd-actions{gap:20px}.rd-actions a{font-size:13px}.rd-actions a:first-child{padding:15px 17px;gap:16px}}
+@media(max-width:880px){.rd-choices{grid-template-columns:repeat(3,1fr);padding:6px 0}.rd-choices a{padding:12px;gap:8px;font-size:13px}.rd-choices b{right:10px}.rd-choices svg{height:24px;width:24px}#anasayfa .rd-cover{padding:54px 0 105px;background-position:60% center;background-image:linear-gradient(95deg,#041d39fa,#08294ead 75%,#08294e77),url(assets/ev-panorama.webp)}#anasayfa .rd-cover p{font-size:15px;max-width:85%}.rd-actions{gap:20px}.rd-actions a{font-size:13px}.rd-actions a:first-child{padding:15px 17px;gap:16px}}
+
+.site-header{background:#fff;box-shadow:0 5px 28px #0d305410;border-bottom:1px solid #b5c9e040}
+.site-header .nav-wrap{width:min(94%,1480px);max-width:none;margin:auto}
+.site-header .nav-cta{background:linear-gradient(110deg,#093665,#0067a9);color:white;border-radius:30px;box-shadow:0 5px 15px #064a861f}
+.site-header .theme-toggle{border-radius:50%;background:#f1f6fb;color:#164875;border:1px solid #dce8f3}
+html[data-theme=dark] .site-header{background:#0c1c31}
+html[data-theme=dark] .site-header .theme-toggle{background:#192f48;color:#f1f6fc;border-color:#2f4762}
+@media(min-width:1141px){
+.site-header .nav-wrap{height:88px;gap:clamp(18px,3vw,58px)}
+.site-header .brand .brand-logo{width:clamp(155px,13vw,202px);height:62px}
+.site-header .main-nav{gap:6px}
+.site-header .main-nav .nav-link{font-size:clamp(11px,.94vw,14px);font-weight:650;color:#324b67;padding:12px 6px;transition:background .2s,color .2s;border-radius:12px}
+.site-header .main-nav .nav-link:after{display:none}
+.site-header .main-nav .nav-link:is(.active,:hover,:focus-visible){background:#eaf4ff;color:#005e9f}
+.site-header .main-nav .nav-cta{font-size:14px;gap:14px;padding:14px 21px}
+.site-header .main-nav .theme-toggle{margin-left:10px}
+html[data-theme=dark] .site-header .main-nav .nav-link{color:#dbeafa}
+html[data-theme=dark] .site-header .main-nav .nav-link:is(.active,:hover,:focus-visible){background:#183959;color:#8edaff}
+}
+@media(max-width:1140px){
+.site-header .main-nav .theme-toggle{border-radius:12px}
+.site-header .menu-toggle{background:#eaf4ff;border-radius:13px;border:1px solid #cddff2}
+html[data-theme=dark] .site-header .menu-toggle{background:#183959;border-color:#284969}
+}
+@media(min-width:1600px){#anasayfa .rd-cover .container,.rd-choices.container{max-width:1480px;width:90%}}
+@media(min-width:1141px){.container.topline-inner{width:min(94%,1480px);max-width:none}}
+@media(min-width:1141px) and (max-width:1210px){.site-header .main-nav .nav-link{padding-inline:3px}.site-header .nav-wrap{gap:16px}}
+@media(max-width:600px){#anasayfa .rd-cover h1{font-size:clamp(38px,10.8vw,48px)}}

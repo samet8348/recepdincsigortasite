@@ -222,21 +222,35 @@ if (footerWhatsapp) {
   });
 }
 
-// Reveal only below-fold sections and respect keyboard navigation and reduced motion.
+
+// Observe stationary section boundaries so animated content cannot re-trigger itself.
 (()=>{
+ if(!window.IntersectionObserver || !Element.prototype.animate)return;
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- if(motion.matches||!('IntersectionObserver' in window))return;
- const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
-   if(!isIntersecting)return;
-   observer.unobserve(target);
-   target.classList.remove('rd-await');
-   if(!motion.matches&&!target.matches(':focus-within'))target.animate(
-     [{opacity:.08,translate:'0 32px'},{opacity:1,translate:'0 0'}],
-     {duration:650,easing:'cubic-bezier(.2,.75,.22,1)',delay:Number(target.dataset.delay||0)});
- }),{rootMargin:'0px 0px 24px'});
- document.querySelectorAll('.trust-grid,.partners-heading,.partner-card,.section-heading,.insurance-card,.product-guide-card,.quote-copy,.quote-form-card,.announcement-section-heading,main section:not(#anasayfa) > .container:not(:has(.insurance-card,.partner-card,.quote-copy,.product-guide-card,.announcement-section-heading,.trust-grid))').forEach(el=>{
-  if(el.getBoundingClientRect().top<innerHeight||!el.animate)return;
-  if(el.matches('.insurance-card,.partner-card,.product-guide-card'))el.dataset.delay=45*([...el.parentNode.children].indexOf(el)%3);
-  el.classList.add('rd-await');observer.observe(el);
+ const ready=new WeakSet(), running=new Map();
+ const sections=document.querySelectorAll('main > section:not(#anasayfa), #urun-detaylari, .insurance-card, .product-guide-card');
+ const observer=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting,boundingClientRect:rect} of entries){
+   if(!isIntersecting){
+    ready.add(target);
+    continue;
+   }
+   if(!ready.has(target))continue;
+   ready.delete(target);
+   if(motion.matches||target.matches(':focus-within')||rect.top<0)continue;
+   const card=target.matches('.insurance-card,.product-guide-card');
+   const el=target.querySelector(':scope > .container')||target;
+   running.get(el)?.cancel();
+   const animation=el.animate([{translate:'0 '+(card?64:105)+'px',opacity:0},{translate:'0 0',opacity:1}],
+    {duration:card?760:950,delay:card?65*([...target.parentElement.children].indexOf(target)%3):0,
+    easing:'cubic-bezier(.16,.72,.22,1)',fill:'backwards'});
+   running.set(el,animation);
+   animation.onfinish=()=>running.delete(el);
+  }
+ },{rootMargin:'0px 0px -60px 0px'});
+ sections.forEach(el=>{
+  if(el.hidden||el.getBoundingClientRect().top>=innerHeight*.78)ready.add(el);
+  observer.observe(el);
  });
+ motion.addEventListener('change',()=>{for(const a of running.values())a.cancel();running.clear()});
 })();
