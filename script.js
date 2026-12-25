@@ -106,11 +106,14 @@ if (quoteForm) {
   });
 
   // Yalnızca özel teklif hizmeti etkinleştirildikten sonra adresi tanımlayın.
-  const intake = '';
+  const intake = 'https://rd-pusula-teklif.recepdincsigorta.workers.dev';
   const send = document.getElementById('directQuote');
   if(intake && send){
     send.hidden=false;
-    quoteForm.querySelector('.privacy-note').textContent='Teklif talebimi gönder düğmesi bilgilerinizi acentemizin teklif sistemine iletir. WhatsApp seçeneği ayrı bir mesaj hazırlar. Kimlik, kart veya sağlık bilgisi paylaşmayın.';
+    send.textContent='Teklif talebimi gönder →';
+    const intro=quoteForm.closest('.quote-section')?.querySelector('.quote-copy > p');
+    if(intro)intro.textContent='Talebinizi doğrudan acentemize gönderin. İsterseniz WhatsApp üzerinden de bize ulaşabilirsiniz.';
+    quoteForm.querySelector('.privacy-note').textContent='“Teklif talebimi gönder” ile bilgileriniz acentemize iletilir ve Cloudflare üzerindeki aktarım kuyruğunda 90 gün saklanır. WhatsApp ayrı bir iletişim seçeneğidir. Kimlik, kart veya sağlık bilgisi paylaşmayın.';
   }
   quoteForm.addEventListener('submit', async event => {
     event.preventDefault();
