@@ -367,21 +367,32 @@
       if (needleWords.length === 1) return words.some(w => fuzzyWordMatch(w, needleWords[0]));
       return needleWords.filter(nw => words.some(w => fuzzyWordMatch(w, nw))).length >= Math.min(2, needleWords.length);
     });
-    const guide = (text,label,url)=>({text,actions:[{label,type:'link',url},wa]});
-    const axa='https://www.axasigorta.com.tr/saglik-sigortasi/tamamlayici-saglik-sigortasi';
-    const kasko='https://www.allianz.com.tr/tr_TR/urunler/arac-sigortalari/kasko-sigortasi.html';
-    const ray='https://www.raysigorta.com.tr/yardim-merkezi/hasar-durumunda-yapilmasi-gerekenler/kasko';
-    const home='https://www.anadolusigorta.com.tr/blog/konut/konut-sigortasi-hasar-ihbari-nasil-yapilir';
-    if(/(kaza yapt|hasar ihbar|hasar dosya|kaza sonrasi|aracima carp|evimi su)/.test(q)){
-      if(/evim|konut|su bas/.test(q))return guide('Konut hasarında güvenliğiniz sağlandıktan sonra hasarı fotoğraflayın ve poliçenizdeki ihbar kanalına başvurun. Onarım ve gerekli belgeler için dosya sorumlusundan bilgi alın.','Anadolu • Konut hasarı',home);
-      return guide('Yaralanma veya acil tehlike varsa önce 112’yi arayın. Güvenli olduğunda olayın fotoğraflarını ve tarafların bilgilerini saklayın. Tutanak ve servis işlemleri için kendi şirketinizin hasar birimiyle görüşün.','Ray • Kasko hasar rehberi',ray);
-    }
-    if(/(tamamlayici|tss|sgk|ozel hastane|anlasmali hastane)/.test(q))return guide('Tamamlayıcı sağlık sigortasında aktif SGK hakkı, hastanenin ve ilgili doktorun anlaşması önemlidir. Randevudan önce poliçenizin kurum ağını ve işlemin kapsamını teyit edin. Hangi şehir ve hastaneyi düşünüyorsunuz?','AXA • Tamamlayıcı sağlık',axa);
-    if(/(\bimm\b|ihtiyari mali|trafik limiti|limiti as)/.test(q))return guide('İMM, karşı tarafa verdiğiniz zararın trafik sigortası limitini aşan kısmı için poliçedeki şart ve limitlerle ek koruma sağlar. Teklifte İMM limitini ve manevi tazminat kapsamını ayrıca sorun.','Allianz • İMM rehberi','https://www.allianz.com.tr/tr_TR/seninle-guzel/imm-nedir-trafik-sigortasi-varken-imm-ihtiyac-duyulur-mu.html');
-    if(/(ikame|cam degis|cam kir|mini onar|yetkili servis|cekici|orijinal parca|yol yardim)/.test(q))return guide('Bu hizmetler kasko paketine göre değişir. İkame araç için süreyi ve kullanım şartlarını, onarım için servis ve parça seçimini, yol yardımı için mesafe limitini kontrol edelim. Hangi hizmete ihtiyacınız var?','Allianz • Paket karşılaştırması','https://www.allianz.com.tr/tr_TR/urunler/arac-sigortalari/kasko-sigortasi/kasko-teminat-karsilastirma-tablosu.html');
-    if(/(trafik.*kasko|kasko.*trafik|kendi aracimi|benim arabam)/.test(q))return guide('Trafik sigortası karşı tarafa verdiğiniz zararları limitleri içinde karşılar. Kasko kendi aracınızdaki poliçe kapsamına giren zararlar içindir. Hasar kendi aracınızda mı, karşı tarafta mı?','Allianz • Kasko',kasko);
-    if(/muafiyet|teminat ne|prim nedir/.test(q))return guide('Prim sigorta için ödediğiniz bedeldir. Teminat, poliçenin hangi riskleri karşıladığını belirtir. Muafiyet ise hasarda size düşen tutar veya orandır. Teklifleri aynı limit ve muafiyetlerle karşılaştırın.','HDI • Sigorta rehberi','https://www.hdisigorta.com.tr/blog/sigorta-rehberi/sigorta-nedir-adan-zye-sigorta-rehberi');
-    if(/\b(hdi|axa|ray|anadolu|allianz)\b/.test(q))return {text:'Şirket ve ürün bazında kapsam değişebilir. Araç, konut veya sağlık sigortasından hangisini soruyorsunuz? Güncel fiyat ve acentemizden düzenlenebilirlik için ekibimiz teyit verebilir.',actions:[wa]};
+    const partners=['HDI','Ray','Hepiyi','Sompo','Quick','Doğa','Referans'];
+    const company=partners.find(n=>words.includes(norm(n)));
+    const reply=text=>({text,actions:[{label:'Teklif iste',type:'link',url:'index.html#teklif'},wa]});
+    const list=partners.slice(0,-1).join(', ')+' ve Referans';
+    if(/hangi (sirket|sigorta|firma)|anlasmali sirket|acentelik|calistiginiz|sirketleriniz|allianz|\baxa\b|anadolu sigorta/.test(q)&&!/hangi sigorta(y| bana)/.test(q))
+      return reply('Acentemizde '+list+' ile çalışıyoruz. Hangi ürün için seçenekleri karşılaştırmak istersiniz?');
+    if(/evimi su|su bas|tesisat|boru patla|konut hasar/.test(q))
+      return reply('Su hasarında kaynağı ve zarar gören alanları güvenli bir noktadan fotoğraflayın. Tesisat sızıntısı ile dışarıdan gelen sel farklı teminatlarda değerlendirilebilir. Poliçenizde dahili su veya sel teminatına bakalım. Suyun kaynağı belli mi?');
+    if(/kaza yapt|hasar ihbar|hasar dosya|kaza sonrasi|aracima carp|kasko hasar/.test(q))
+      return reply('Yaralanma veya acil tehlike varsa önce 112’yi arayın. Güvenli olduğunda olay yerini ve hasarı fotoğraflayın. Ruhsat, ehliyet, trafik poliçesi ve varsa tutanağı hazırlayın. Aracınız için çekici mi gerekiyor, hasar kaydı mı açmak istiyorsunuz?');
+    if(/ikame|kiralik arac/.test(q))
+      return reply((company==='HDI'?'HDI Süper Kasko’da 7 veya 14 günlük seçenekler bulunabiliyor. ':'İkame araç hakkı pakete göre değişir. ')+'Onarım süresi, servis seçimi, araç sınıfı ve yıllık kullanım sayısı önemlidir. Poliçenizde ikame araç satırında kaç gün yazıyor?');
+    if(/cekici|yol yardim|lastik patla/.test(q))
+      return reply((company==='Sompo'?'Sompo Full Kasko’da çekme ve lastik değiştirme gibi yardım hizmetleri bulunabilir. ':'')+'Çekici çağırmadan önce arıza ve kaza için ayrı limitleri, aracın hangi servise götürülebileceğini ve ön onay şartını kontrol edelim. Araç arızalandı mı, kaza mı oldu?');
+    if(/cam degis|cam kir|mini onar|yetkili servis|orijinal parca/.test(q))
+      return reply('Cam onarımı ve değişimi farklı koşullara bağlı olabilir. Servis ağı, orijinal parça şartı, muafiyet ve hasarsızlık indiriminin etkilenip etkilenmeyeceği poliçede ayrı ayrı kontrol edilir. Hangi işlem gerekiyor?');
+    if(/tamamlayici|tss|sgk|ozel hastane|anlasmali hastane/.test(q))
+      return reply('Tamamlayıcı sağlık sigortasında aktif SGK hakkının yanı sıra hastanenin ve doktorun poliçe ağına dahil olması gerekir. Muayene için ayakta tedavi hakkını da kontrol edelim. Hangi il ve hastaneyi düşünüyorsunuz?');
+    if(/\bimm\b|ihtiyari mali|trafik limiti|limiti as/.test(q))
+      return reply('İMM, karşı tarafa verdiğiniz zararın trafik sigortası limitini aşan kısmını poliçedeki şart ve limitler içinde karşılayabilir. Manevi tazminatın dahil olup olmadığını ayrıca kontrol etmek gerekir.');
+    if(/trafik.*kasko|kasko.*trafik|kendi aracimi|benim arabam/.test(q))
+      return reply('Trafik sigortası karşı tarafa verdiğiniz zararlar için geçerlidir. Kendi aracınızdaki hasar için kasko kapsamına bakılır. Hasar hangi araçta?');
+    if(/muafiyet|teminat ne|prim nedir/.test(q))
+      return reply('Prim sigorta için ödediğiniz bedeldir. Teminat korunan riskleri, muafiyet ise bir hasarda sizin karşılayacağınız tutarı veya oranı belirtir.');
+    if(company&&!/trafik|kasko|konut|dask|saglik|is yeri|seyahat/.test(q))
+      return reply(company+' için hangi sigorta türüyle ilgileniyorsunuz? Ürünü belirtirseniz kapsam ve teklif seçeneklerini açıklayabilirim.');
     const ownCarTerms = ['kendi arac','benim arac','aracim','aracimin','aracimi','arabam','arabamin','arabami','otomobilim','kendi arab','benim araba','aracimin hasari','arabamin hasari','aracimi yaptir','aracimi tamir'];
     const repairTerms = ['hasar','zarar','tamir','onar','yapar','yapilir','yaptir','karsila','karsilan','ode','odeme','masraf','kaporta','boya','servis','ariz','zarari karsila'];
     const otherPartyTerms = ['karsi taraf','diger arac','bana carpti','bana vurdu','karsi tarafin','baskasinin araci','ucuncu kisi','diger surucu'];

@@ -110,10 +110,7 @@ if (quoteForm) {
   const send = document.getElementById('directQuote');
   if(intake && send){
     send.hidden=false;
-    send.textContent='Teklif talebimi gönder →';
-    const intro=quoteForm.closest('.quote-section')?.querySelector('.quote-copy > p');
-    if(intro)intro.textContent='Talebinizi doğrudan acentemize gönderin. İsterseniz WhatsApp üzerinden de bize ulaşabilirsiniz.';
-    quoteForm.querySelector('.privacy-note').textContent='“Teklif talebimi gönder” ile bilgileriniz acentemize iletilir ve Cloudflare üzerindeki aktarım kuyruğunda 90 gün saklanır. WhatsApp ayrı bir iletişim seçeneğidir. Kimlik, kart veya sağlık bilgisi paylaşmayın.';
+    send.textContent='Teklif iste  →';
   }
   quoteForm.addEventListener('submit', async event => {
     event.preventDefault();
@@ -222,3 +219,22 @@ if (footerWhatsapp) {
     openWhatsApp('Merhaba Recep Dinç Sigorta, sigorta seçenekleri hakkında bilgi almak istiyorum.');
   });
 }
+
+// Reveal only below-fold sections and respect keyboard navigation and reduced motion.
+(()=>{
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ if(motion.matches||!('IntersectionObserver' in window))return;
+ const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+   if(!isIntersecting)return;
+   observer.unobserve(target);
+   target.classList.remove('rd-await');
+   if(!motion.matches&&!target.matches(':focus-within'))target.animate(
+     [{opacity:.08,translate:'0 32px'},{opacity:1,translate:'0 0'}],
+     {duration:650,easing:'cubic-bezier(.2,.75,.22,1)',delay:Number(target.dataset.delay||0)});
+ }),{rootMargin:'0px 0px 24px'});
+ document.querySelectorAll('.trust-grid,.partners-heading,.partner-card,.section-heading,.insurance-card,.product-guide-card,.quote-copy,.quote-form-card,.announcement-section-heading,main section:not(#anasayfa) > .container:not(:has(.insurance-card,.partner-card,.quote-copy,.product-guide-card,.announcement-section-heading,.trust-grid))').forEach(el=>{
+  if(el.getBoundingClientRect().top<innerHeight||!el.animate)return;
+  if(el.matches('.insurance-card,.partner-card,.product-guide-card'))el.dataset.delay=45*([...el.parentNode.children].indexOf(el)%3);
+  el.classList.add('rd-await');observer.observe(el);
+ });
+})();
