@@ -318,3 +318,18 @@ if (footerWhatsapp) {
  },{passive:false});
  for(const type of ['pointerdown','touchstart','keydown','resize','hashchange'])window.addEventListener(type,cancel,{passive:true});
 })();
+
+// Branch selection also works with the keyboard. Without JS all products stay visible.
+(()=>{
+ const picker=document.querySelector('#sigortalar .branch-picker');
+ if(!picker)return;
+ const cards=document.querySelectorAll('#sigortalar .insurance-card');
+ picker.hidden=false;
+ picker.addEventListener('click',event=>{
+   const choice=event.target.closest('button');
+   if(!choice)return;
+   for(const button of picker.children)button.setAttribute('aria-pressed',String(button===choice));
+   const group=choice.dataset.group;
+   for(const card of cards)card.hidden=group!=='0'&&group!==card.dataset.group;
+ });
+})();

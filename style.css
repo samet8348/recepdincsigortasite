@@ -904,3 +904,70 @@ html[data-theme=dark] .site-header .menu-toggle{background:#183959;border-color:
 @media(min-width:1141px){.container.topline-inner{width:min(94%,1480px);max-width:none}}
 @media(min-width:1141px) and (max-width:1210px){.site-header .main-nav .nav-link{padding-inline:3px}.site-header .nav-wrap{gap:16px}}
 @media(max-width:600px){#anasayfa .rd-cover h1{font-size:clamp(38px,10.8vw,48px)}}
+
+/* Branch gallery */
+#sigortalar>.container,#neden-biz>.container{width:min(91%,1380px);max-width:none}
+#sigortalar .section-heading{max-width:none;margin:0 auto 24px}
+#sigortalar .branch-picker:not([hidden]){display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 auto 32px}
+.branch-picker button{cursor:pointer;color:inherit;font:inherit;font-size:14px;font-weight:650;padding:10px 20px;border-radius:30px;background:transparent;border:1px solid #879cb766}
+.branch-picker button:hover{border-color:#408dd3}
+.branch-picker button[aria-pressed=true]{background:#084981;border-color:transparent;color:white}
+html[data-theme=dark] .branch-picker button[aria-pressed=true]{background:#a4d7ff;color:#072847}
+#sigortalar .insurance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#sigortalar .insurance-card{padding:0;min-height:0;border-radius:20px;box-shadow:0 9px 28px #0a305910}
+#sigortalar :is(.insurance-card[hidden],.card-number,.card-arrow),#sigortalar .insurance-card:after,#sigortalar .insurance-card-photo:after{display:none}
+#sigortalar .insurance-card-photo{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:2.3;opacity:1;border-radius:0}
+#sigortalar .insurance-card-photo img{transition:transform .6s}
+#sigortalar :is(.card-work,.card-tss,.card-oss) img{object-position:50% 17%}
+@media(prefers-reduced-motion:no-preference){#sigortalar .insurance-card:hover img{transform:scale(1.045)}}
+#sigortalar .card-top{position:absolute;inset:14px auto auto 14px;z-index:2}
+#sigortalar .card-icon{background:#fffffff2;color:#084981;width:40px;height:40px;border-radius:13px;box-shadow:0 4px 14px #08244224}
+#sigortalar .card-content{margin:0;max-width:none;padding:20px 22px 18px}
+#sigortalar .card-content h3{font-size:clamp(18px,1.4vw,22px);line-height:1.3}
+#sigortalar .card-content p{font-size:14px;line-height:1.55;max-width:none;color:#50627a}
+html[data-theme=dark] #sigortalar .card-content p{color:#bfccde}
+#sigortalar .card-actions{padding-top:18px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#sigortalar .card-actions a{margin:0;font-size:13px;font-weight:700}
+#sigortalar .text-link{background:#084981;color:white;border-radius:10px;padding:10px 15px}
+#sigortalar .text-link:hover{background:#0969b3}
+#sigortalar .detail-link{color:#26598b}
+html[data-theme=dark] #sigortalar .detail-link{color:#add6ff}
+@media(max-width:1020px){#sigortalar .insurance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:670px){
+ #sigortalar .insurance-grid{grid-template-columns:1fr}
+ #sigortalar .branch-picker:not([hidden]){gap:5px;margin-bottom:20px}
+ .branch-picker button{padding:10px 8px;font-size:12px}
+ #sigortalar .card-content{padding:16px}
+}
+
+/* Agency story */
+#neden-biz{position:relative;isolation:isolate;background:#041e39;min-height:calc(100svh - 86px);display:grid;align-items:center;padding:clamp(48px,7vh,100px) 0;color:white;overflow:hidden}
+#neden-biz .agency-scene,#neden-biz:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 24%;z-index:-2}
+#neden-biz:before{content:"";z-index:-1;background:linear-gradient(90deg,#031b36 0%,#042241ef 27%,#042344b8 44%,#03214216 73%)}
+#neden-biz>.container{margin:auto}
+.agency-label{display:flex;align-items:center;gap:14px;letter-spacing:.15em;font-size:12px;font-weight:700;text-transform:uppercase;color:#addcff}
+.agency-label:before{content:"";width:36px;height:2px;background:currentColor}
+#neden-biz h2{font:800 clamp(44px,4.4vw,78px)/1.07 Manrope,sans-serif;letter-spacing:-.05em;margin:26px 0 20px;color:white}
+#neden-biz h2 span{color:#a7d9ff}
+#neden-biz p{max-width:min(43vw,535px);font-size:clamp(16px,1.15vw,18px);line-height:1.72;color:#edf5ff;margin:0}
+#neden-biz dl{display:flex;gap:clamp(14px,2vw,36px);margin:34px 0}
+#neden-biz dl div+div{padding-left:clamp(14px,2vw,36px);border-left:1px solid #ffffff45}
+#neden-biz dt{font:800 clamp(26px,2.2vw,36px)/1.25 Manrope,sans-serif}
+#neden-biz dd{margin:5px 0 0;font-size:14px;color:#daebff}
+.agency-links{display:flex;gap:12px}
+.agency-links a{display:inline-flex;align-items:center;gap:22px;border:1px solid #ffffff85;padding:15px 22px;border-radius:12px;color:#fff;font-weight:700;font-size:15px}
+.agency-links a:first-child,.agency-links a:hover{background:white;color:#07335f}
+.agency-links a:first-child:hover{background:#bde4ff}
+@media(max-width:900px){
+ #neden-biz{padding:clamp(230px,58vw,380px) 0 46px;min-height:0}
+ #neden-biz .agency-scene,#neden-biz:before{height:clamp(260px,65vw,420px);object-position:right center}
+ #neden-biz:before{background:linear-gradient(0deg,#041e39 1%,transparent 52%)}
+ #neden-biz h2{font-size:clamp(36px,8vw,50px);margin:18px 0}
+ #neden-biz h2 br:last-child{display:none}
+
+ #neden-biz p{max-width:none;font-size:15px}
+ #neden-biz dd{font-size:12px}
+ #neden-biz dl{margin:25px 0}
+ .agency-label{font-size:10px}
+ .agency-links a{padding:13px 14px;font-size:14px;gap:12px}
+}
