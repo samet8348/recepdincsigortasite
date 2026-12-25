@@ -786,3 +786,33 @@ html[data-theme="dark"] .whatsapp-channel-action{background:#168957;color:#fff}
 @media(max-width:760px){.whatsapp-channel-guide-card,.other-guide-card{grid-column:auto;grid-row:auto}}
 @media(max-width:520px){.whatsapp-channel-guide-card{height:88px;min-height:88px}.whatsapp-channel-photo{flex-basis:78px;width:78px;min-width:78px}.whatsapp-channel-copy{padding:8px 7px 8px 9px;gap:4px}.whatsapp-channel-guide-card .whatsapp-channel-copy strong{font-size:10.5px}.whatsapp-channel-guide-card .whatsapp-channel-copy small{font-size:8.5px;line-height:1.35}.whatsapp-channel-action{gap:4px;margin-right:7px;padding:8px 7px;font-size:9px}.whatsapp-channel-action svg{width:13px;height:13px}.whatsapp-channel-action-label{display:none}}
 @media(max-width:360px){.whatsapp-channel-photo{flex-basis:68px;width:68px;min-width:68px}.whatsapp-channel-copy{padding-left:7px}.whatsapp-channel-guide-card .whatsapp-channel-copy small{font-size:8px}.whatsapp-channel-action{margin-right:5px;padding:7px 6px}}
+
+/* Kurumsal giriş ve teklif */
+#anasayfa{background:linear-gradient(112deg,#f9fbff,#edf4fb);padding-top:clamp(35px,5vw,75px)}
+#anasayfa .hero-grid{align-items:center;gap:5%}
+#anasayfa .hero-photo{inset:0;border-radius:24px;box-shadow:0 18px 48px #0a365821}
+#anasayfa .photo-shade{inset:0;border-radius:24px;background:linear-gradient(0deg,#072746ad,transparent 47%)}
+#anasayfa .hero-visual:before,#anasayfa .hero-visual:after,#anasayfa .floating-note,#anasayfa .hero-orb,#anasayfa .hero-bottom{display:none}
+#anasayfa .image-label{position:absolute;left:25px;bottom:22px;right:auto;top:auto;background:none;box-shadow:none;border:0;backdrop-filter:none}
+#anasayfa .image-label :is(strong,small){color:#fff}
+#anasayfa h1{font-size:clamp(40px,4.2vw,68px);line-height:1.13;letter-spacing:-.052em;color:#0b2948}
+#anasayfa h1 span{color:#08629c}
+#anasayfa .hero-lead{font-size:17px;line-height:1.7;max-width:510px;color:#465c74}
+#anasayfa .hero-grid{padding-bottom:60px}
+#anasayfa .btn,#teklif .btn{border-radius:11px}
+#teklif{background:linear-gradient(115deg,#081f37,#0e4876);color:#fff}
+#teklif .quote-form-card{border-radius:22px;box-shadow:0 24px 64px #03132740;padding:clamp(22px,3vw,38px);color:#102d49}
+#teklif .quote-decoration{display:none}
+#quoteForm .field :is(input,select,textarea){background:#f7fafd;border:1px solid #cedaea;border-radius:10px;font-size:16px;color:#123352}
+#quoteForm .field :is(input,select,textarea):focus{background:white;border-color:#0876bf;box-shadow:0 0 0 3px #0876bf18}
+#quoteForm .privacy-note{color:#50667b;font-size:12px}
+#directQuote:not([hidden]){padding:16px;background:#075e9d;color:#fff;font:inherit;cursor:pointer;border-radius:10px;width:100%;border:none}
+@media(max-width:900px){#anasayfa .hero-grid{grid-template-columns:1fr;gap:25px;padding-bottom:32px}#anasayfa .hero-visual{height:clamp(225px,60vw,370px)}#anasayfa h1{font-size:clamp(31px,8vw,46px)}#anasayfa .image-label{left:7px;bottom:6px}#anasayfa .hero-lead{font-size:16px}}
+#anasayfa .visual-caption{display:none}
+#anasayfa .hero-photo{background-color:#1a4a6c;background-image:url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1100&q=85'),url('assets/products/konut.jpg')}
+html[data-theme=dark] #anasayfa{background:linear-gradient(120deg,#091729,#122d47)}
+html[data-theme=dark] #anasayfa h1{color:white}
+html[data-theme=dark] #anasayfa h1 span{color:#69c6ff}
+html[data-theme=dark] #anasayfa .hero-lead,html[data-theme=dark] #quoteForm .privacy-note{color:#c0d1e4}
+html[data-theme=dark] #teklif .quote-form-card{background:#10233b;color:#edf6ff}
+html[data-theme=dark] #quoteForm .field :is(input,select,textarea){background:#091929;color:#f2f8ff;border-color:#38516b}

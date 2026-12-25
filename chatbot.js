@@ -367,11 +367,26 @@
       if (needleWords.length === 1) return words.some(w => fuzzyWordMatch(w, needleWords[0]));
       return needleWords.filter(nw => words.some(w => fuzzyWordMatch(w, nw))).length >= Math.min(2, needleWords.length);
     });
+    const guide = (text,label,url)=>({text,actions:[{label,type:'link',url},wa]});
+    const axa='https://www.axasigorta.com.tr/saglik-sigortasi/tamamlayici-saglik-sigortasi';
+    const kasko='https://www.allianz.com.tr/tr_TR/urunler/arac-sigortalari/kasko-sigortasi.html';
+    const ray='https://www.raysigorta.com.tr/yardim-merkezi/hasar-durumunda-yapilmasi-gerekenler/kasko';
+    const home='https://www.anadolusigorta.com.tr/blog/konut/konut-sigortasi-hasar-ihbari-nasil-yapilir';
+    if(/(kaza yapt|hasar ihbar|hasar dosya|kaza sonrasi|aracima carp|evimi su)/.test(q)){
+      if(/evim|konut|su bas/.test(q))return guide('Konut hasarında güvenliğiniz sağlandıktan sonra hasarı fotoğraflayın ve poliçenizdeki ihbar kanalına başvurun. Onarım ve gerekli belgeler için dosya sorumlusundan bilgi alın.','Anadolu • Konut hasarı',home);
+      return guide('Yaralanma veya acil tehlike varsa önce 112’yi arayın. Güvenli olduğunda olayın fotoğraflarını ve tarafların bilgilerini saklayın. Tutanak ve servis işlemleri için kendi şirketinizin hasar birimiyle görüşün.','Ray • Kasko hasar rehberi',ray);
+    }
+    if(/(tamamlayici|tss|sgk|ozel hastane|anlasmali hastane)/.test(q))return guide('Tamamlayıcı sağlık sigortasında aktif SGK hakkı, hastanenin ve ilgili doktorun anlaşması önemlidir. Randevudan önce poliçenizin kurum ağını ve işlemin kapsamını teyit edin. Hangi şehir ve hastaneyi düşünüyorsunuz?','AXA • Tamamlayıcı sağlık',axa);
+    if(/(\bimm\b|ihtiyari mali|trafik limiti|limiti as)/.test(q))return guide('İMM, karşı tarafa verdiğiniz zararın trafik sigortası limitini aşan kısmı için poliçedeki şart ve limitlerle ek koruma sağlar. Teklifte İMM limitini ve manevi tazminat kapsamını ayrıca sorun.','Allianz • İMM rehberi','https://www.allianz.com.tr/tr_TR/seninle-guzel/imm-nedir-trafik-sigortasi-varken-imm-ihtiyac-duyulur-mu.html');
+    if(/(ikame|cam degis|cam kir|mini onar|yetkili servis|cekici|orijinal parca|yol yardim)/.test(q))return guide('Bu hizmetler kasko paketine göre değişir. İkame araç için süreyi ve kullanım şartlarını, onarım için servis ve parça seçimini, yol yardımı için mesafe limitini kontrol edelim. Hangi hizmete ihtiyacınız var?','Allianz • Paket karşılaştırması','https://www.allianz.com.tr/tr_TR/urunler/arac-sigortalari/kasko-sigortasi/kasko-teminat-karsilastirma-tablosu.html');
+    if(/(trafik.*kasko|kasko.*trafik|kendi aracimi|benim arabam)/.test(q))return guide('Trafik sigortası karşı tarafa verdiğiniz zararları limitleri içinde karşılar. Kasko kendi aracınızdaki poliçe kapsamına giren zararlar içindir. Hasar kendi aracınızda mı, karşı tarafta mı?','Allianz • Kasko',kasko);
+    if(/muafiyet|teminat ne|prim nedir/.test(q))return guide('Prim sigorta için ödediğiniz bedeldir. Teminat, poliçenin hangi riskleri karşıladığını belirtir. Muafiyet ise hasarda size düşen tutar veya orandır. Teklifleri aynı limit ve muafiyetlerle karşılaştırın.','HDI • Sigorta rehberi','https://www.hdisigorta.com.tr/blog/sigorta-rehberi/sigorta-nedir-adan-zye-sigorta-rehberi');
+    if(/\b(hdi|axa|ray|anadolu|allianz)\b/.test(q))return {text:'Şirket ve ürün bazında kapsam değişebilir. Araç, konut veya sağlık sigortasından hangisini soruyorsunuz? Güncel fiyat ve acentemizden düzenlenebilirlik için ekibimiz teyit verebilir.',actions:[wa]};
     const ownCarTerms = ['kendi arac','benim arac','aracim','aracimin','aracimi','arabam','arabamin','arabami','otomobilim','kendi arab','benim araba','aracimin hasari','arabamin hasari','aracimi yaptir','aracimi tamir'];
     const repairTerms = ['hasar','zarar','tamir','onar','yapar','yapilir','yaptir','karsila','karsilan','ode','odeme','masraf','kaporta','boya','servis','ariz','zarari karsila'];
     const otherPartyTerms = ['karsi taraf','diger arac','bana carpti','bana vurdu','karsi tarafin','baskasinin araci','ucuncu kisi','diger surucu'];
 
-    if (/^(merhaba|selam|iyi gunler|iyi aksamlar|gunaydin|sa)$/.test(q) || q.includes('merhaba') || q.startsWith('selam') || q === 'slm') {
+    if (/^(merhaba|selam|iyi gunler|iyi aksamlar|gunaydin|sa)$/.test(q) || q === 'slm') {
       return { text: 'Merhaba, hoş geldiniz! Ben Dinç Sigorta Asistanı. Sitemizdeki ürün bilgilerini arayabilir; trafik, İMM, kasko, konut, DASK, sağlık ve diğer sigorta ihtiyaçlarınız hakkında hızlı bilgi verebilirim. İsterseniz sizi WhatsApp üzerinden ekibimize de yönlendirebilirim.', actions: [{ label: 'Sigorta ürünlerini gör', type: 'link', url: 'index.html#sigortalar' }, { label: 'Kampanya ve indirimleri takip et', type: 'channel' }, wa] };
     }
 

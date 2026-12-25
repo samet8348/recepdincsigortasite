@@ -105,7 +105,14 @@ if (quoteForm) {
     });
   });
 
-  quoteForm.addEventListener('submit', event => {
+  // Yalnızca özel teklif hizmeti etkinleştirildikten sonra adresi tanımlayın.
+  const intake = '';
+  const send = document.getElementById('directQuote');
+  if(intake && send){
+    send.hidden=false;
+    quoteForm.querySelector('.privacy-note').textContent='Teklif talebimi gönder düğmesi bilgilerinizi acentemizin teklif sistemine iletir. WhatsApp seçeneği ayrı bir mesaj hazırlar. Kimlik, kart veya sağlık bilgisi paylaşmayın.';
+  }
+  quoteForm.addEventListener('submit', async event => {
     event.preventDefault();
     setFeedback('');
 
@@ -126,6 +133,17 @@ if (quoteForm) {
       return;
     }
 
+    if(intake && send){
+      send.disabled=true;
+      try{
+        const r=await fetch(intake+'/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fullName,phone,branch,note,consent}),signal:AbortSignal.timeout(12000)});
+        if(!r.ok || !(await r.json()).ok)throw Error();
+        quoteForm.reset();
+        setFeedback('Talebiniz alındı. Ekibimiz sizinle iletişime geçecek.', 'success');
+      }catch{setFeedback('Talebinizi doğrulayamadık. Lütfen WhatsApp üzerinden bize ulaşın.', 'error')}
+      finally{send.disabled=false}
+      return;
+    }
     const message = [
       'Merhaba Recep Dinç Sigorta, teklif almak istiyorum.',
       '',
