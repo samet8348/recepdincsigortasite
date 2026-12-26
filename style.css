@@ -1007,3 +1007,25 @@ html[data-theme="dark"] .site-header .brand-logo {
     border: 0;
   }
 }
+
+/* Keep touch feedback short and avoid sticky hover transforms. */
+.rd-cue{font-style:normal}
+@media(max-width:900px),(pointer:coarse){
+ .rd-cue{
+  display:inline-block;vertical-align:middle;flex:none;width:8px;height:8px;
+  margin:-2px 3px 0 0;line-height:0;font-size:0;
+  border:solid currentColor;border-width:0 1.8px 1.8px 0;
+  transform:rotate(-45deg);pointer-events:none;
+ }
+ .rd-cue-down{transform:rotate(45deg);margin:-4px 0 0 4px}
+ .rd-choices b{top:15px;right:12px;opacity:.76}
+ .rd-choices .rd-cue{width:7px;height:7px}
+ .rd-reader b{width:30px;height:30px;background:#061f3ca6;border:1px solid #ffffff52}
+ .rd-reader b .rd-cue{margin:0 2px 0 0}
+ .rd-actions a:first-child{align-items:center}
+ .rd-actions a,.rd-reader,.rd-choices a,.card-actions a{-webkit-tap-highlight-color:transparent}
+ .rd-choices a:active,.card-actions a:active,.rd-actions a:active{opacity:.8}
+ #sigortalar .insurance-card:hover,.partner-card:hover,.rd-reader:hover,
+ #sigortalar .insurance-card:hover img,.rd-reader:hover img{transform:none}
+ .rd-reader:active b{color:#092848;background:white}
+}
