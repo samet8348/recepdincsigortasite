@@ -228,7 +228,7 @@ if (footerWhatsapp) {
  if(!window.IntersectionObserver || !Element.prototype.animate)return;
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const ready=new WeakSet(), running=new Map();
- const sections=document.querySelectorAll('main > section:not(#anasayfa), #urun-detaylari, .insurance-card, .product-guide-card');
+ const sections=document.querySelectorAll('main > section:not(#anasayfa), #urun-detaylari, .insurance-card, .rd-reader');
  const observer=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting,boundingClientRect:rect} of entries){
    if(!isIntersecting){
@@ -238,7 +238,7 @@ if (footerWhatsapp) {
    if(!ready.has(target))continue;
    ready.delete(target);
    if(motion.matches||target.matches(':focus-within')||rect.top<0)continue;
-   const card=target.matches('.insurance-card,.product-guide-card');
+   const card=target.matches('.insurance-card,.rd-reader');
    const el=target.querySelector(':scope > .container')||target;
    running.get(el)?.cancel();
    const animation=el.animate([{translate:'0 '+(card?64:105)+'px',opacity:0},{translate:'0 0',opacity:1}],

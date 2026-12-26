@@ -971,3 +971,20 @@ html[data-theme=dark] #sigortalar .detail-link{color:#add6ff}
  .agency-label{font-size:10px}
  .agency-links a{padding:13px 14px;font-size:14px;gap:12px}
 }
+
+/* Rehberler */
+.rd-library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rd-reader{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(148px,19vh,206px);display:flex;align-items:flex-end;border-radius:20px;color:white;background:#0b3158;padding:20px;box-shadow:0 8px 25px #14396014}
+.rd-reader img,.rd-reader:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.rd-reader:nth-child(n+6) img{object-position:50% 24%}
+.rd-reader:before{content:"";background:linear-gradient(0deg,#041933f7,#061f3cc7 34%,#061d3826 88%),linear-gradient(90deg,#06204459,transparent);z-index:-1}
+.rd-reader strong{display:block;color:white;font-size:clamp(16px,1.3vw,21px);letter-spacing:-.035em;line-height:1.23}
+.rd-reader span span{display:block;color:#edf6ff;font-size:13px;line-height:1.4;margin-top:6px}
+.rd-reader b{position:absolute;right:14px;top:14px;border:1px solid #fff7;background:#08254480;color:white;display:grid;place-items:center;border-radius:50%;width:33px;height:33px}
+.rd-reader:is(:hover,:focus-visible) b{color:#073767;background:white}
+.rd-reader:focus-visible{outline:3px solid #269bff;outline-offset:3px}
+.rd-bulletin{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:linear-gradient(110deg,#06356a,#075763);color:white;padding:14px 22px;border-radius:17px;margin-top:16px;font-size:14px}
+.rd-bulletin strong{color:#063d39;background:#aeffdf;padding:10px 17px;border-radius:22px;font-size:13px}
+@media(prefers-reduced-motion:no-preference){.rd-reader img{transition:transform .6s}.rd-reader:is(:hover,:focus-visible) img{transform:scale(1.06)}}
+@media(max-width:970px){.rd-library{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.rd-library{grid-template-columns:1fr}.rd-reader{min-height:184px}.rd-reader strong{font-size:20px}}
