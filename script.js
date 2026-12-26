@@ -223,36 +223,42 @@ if (footerWhatsapp) {
 }
 
 
-// Observe stationary section boundaries so animated content cannot re-trigger itself.
+// Touch layouts reveal each item once, without moving its parent at the same time.
 (()=>{
  if(!window.IntersectionObserver || !Element.prototype.animate)return;
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- const ready=new WeakSet(), running=new Map();
- const sections=document.querySelectorAll('main > section:not(#anasayfa), #urun-detaylari, .insurance-card, .rd-reader');
+ const touch=matchMedia('(max-width: 900px), (pointer: coarse)');
+ const visible=new WeakSet(),running=new Map();
+ const cards='.insurance-card,.rd-reader,.partner-card';
+ const blocks='main > section:not(#anasayfa), #urun-detaylari';
+ function stop(){for(const a of running.values())a.cancel();running.clear()}
  const observer=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting,boundingClientRect:rect} of entries){
-   if(!isIntersecting){
-    ready.add(target);
-    continue;
-   }
-   if(!ready.has(target))continue;
-   ready.delete(target);
-   if(motion.matches||target.matches(':focus-within')||rect.top<0)continue;
-   const card=target.matches('.insurance-card,.rd-reader');
-   const el=target.querySelector(':scope > .container')||target;
+   if(!isIntersecting){visible.delete(target);continue}
+   if(target.hidden||!rect.height)continue;
+   if(touch.matches||motion.matches)observer.unobserve(target);
+   if(motion.matches||target.matches(':focus-within')||rect.top<0||visible.has(target))continue;
+   const card=target.matches(cards);
+   if(touch.matches&&!card&&target.querySelector(cards))continue;
+   if(!touch.matches&&target.matches('.partner-card'))continue;
+   if(running.has(target))continue;
+   const el=card?target:target.querySelector(':scope > .container')||target;
+   const distance=touch.matches?22:card?64:105;
    running.get(el)?.cancel();
-   const animation=el.animate([{translate:'0 '+(card?64:105)+'px',opacity:0},{translate:'0 0',opacity:1}],
-    {duration:card?760:950,delay:card?65*([...target.parentElement.children].indexOf(target)%3):0,
-    easing:'cubic-bezier(.16,.72,.22,1)',fill:'backwards'});
+   const animation=el.animate([{translate:'0 '+distance+'px',opacity:touch.matches ? 0.28 : 0},{translate:'0 0',opacity:1}],
+    {duration:touch.matches?410:card?760:950,delay:card&&!touch.matches?65*([...target.parentElement.children].indexOf(target)%3):0,
+     easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'});
    running.set(el,animation);
    animation.onfinish=()=>running.delete(el);
   }
- },{rootMargin:'0px 0px -60px 0px'});
- sections.forEach(el=>{
-  if(el.hidden||el.getBoundingClientRect().top>=innerHeight*.78)ready.add(el);
+ },{rootMargin:'0px 0px 0px 0px'});
+ document.querySelectorAll(blocks+', '+cards).forEach(el=>{
+  const rect=el.getBoundingClientRect();
+  if(rect.height&&rect.top<innerHeight&&rect.bottom>0)visible.add(el);
   observer.observe(el);
  });
- motion.addEventListener('change',()=>{for(const a of running.values())a.cancel();running.clear()});
+ motion.addEventListener('change',stop);
+ touch.addEventListener('change',stop);
 })();
 
 // One mouse-wheel gesture advances the home page by one section.
@@ -300,7 +306,7 @@ if (footerWhatsapp) {
  }
  window.addEventListener('wheel',e=>{
    if(e.defaultPrevented||!e.cancelable||e.ctrlKey||e.metaKey||e.shiftKey||!e.deltaY||
-      Math.abs(e.deltaX)>Math.abs(e.deltaY)||innerWidth<900||innerHeight<480||reduced.matches||
+      Math.abs(e.deltaX)>Math.abs(e.deltaY)||matchMedia("(pointer: coarse)").matches||innerWidth<900||innerHeight<480||reduced.matches||
       e.target.closest('select,textarea,input,[contenteditable],dialog,#dinc-chat-root,.main-nav.open'))return;
    for(let a=e.target;a&&a!==document.body;a=a.parentElement){
      if(a.scrollHeight>a.clientHeight+2&&/auto|scroll/.test(getComputedStyle(a).overflowY))return;
