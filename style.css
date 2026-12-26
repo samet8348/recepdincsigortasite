@@ -988,3 +988,22 @@ html[data-theme=dark] #sigortalar .detail-link{color:#add6ff}
 @media(prefers-reduced-motion:no-preference){.rd-reader img{transition:transform .6s}.rd-reader:is(:hover,:focus-visible) img{transform:scale(1.06)}}
 @media(max-width:970px){.rd-library{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.rd-library{grid-template-columns:1fr}.rd-reader{min-height:184px}.rd-reader strong{font-size:20px}}
+
+/* Keep the menu and logo on one continuous dark header. */
+html[data-theme="dark"] .site-header {
+  --rd-header-surface: #0c1c31;
+  background: var(--rd-header-surface);
+}
+html[data-theme="dark"] .site-header .main-nav {
+  background: var(--rd-header-surface);
+}
+html[data-theme="dark"] .site-header .brand-logo {
+  content: url("assets/recep-dinc-sigorta-logo-footer.png");
+}
+@media (min-width: 1141px) {
+  html[data-theme="dark"] .site-header .main-nav {
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+  }
+}
